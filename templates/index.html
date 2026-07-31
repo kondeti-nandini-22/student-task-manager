@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Task Manager</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Smart study planner</p>
+          <h1>Student Task Manager</h1>
+          <p class="hero-text">
+            Organize classes, assignments, and study goals in one calm
+            dashboard.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h3>Today at a glance</h3>
+          <div class="stats-grid">
+            <div>
+              <strong id="pending-count">0</strong>
+              <span>Pending</span>
+            </div>
+            <div>
+              <strong id="done-count">0</strong>
+              <span>Done</span>
+            </div>
+            <div>
+              <strong id="high-count">0</strong>
+              <span>High priority</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel form-panel">
+          <h2 id="form-title">Add a new task</h2>
+          <form id="task-form">
+            <input type="hidden" id="task-id" />
+            <label>Task title</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="Write a task title"
+              required
+            />
+
+            <label>Subject</label>
+            <input
+              type="text"
+              id="subject"
+              placeholder="Math, Science, English"
+              required
+            />
+
+            <label>Description</label>
+            <textarea
+              id="description"
+              rows="3"
+              placeholder="Add study notes or instructions"
+            ></textarea>
+
+            <div class="inline-fields">
+              <div>
+                <label>Due date</label>
+                <input type="date" id="due_date" />
+              </div>
+              <div>
+                <label>Priority</label>
+                <select id="priority">
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <div>
+                <label>Status</label>
+                <select id="status">
+                  <option value="Pending" selected>Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="submit" class="primary-btn">Save task</button>
+              <button type="button" class="ghost-btn" id="reset-form">
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel list-panel">
+          <div class="panel-head">
+            <h2>Your tasks</h2>
+            <span id="task-count" class="pill">0 tasks</span>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
